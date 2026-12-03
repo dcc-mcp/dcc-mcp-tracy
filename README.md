@@ -30,7 +30,7 @@ Re-run the generator after changing the catalog.
 pip install dcc-mcp-tracy
 ```
 
-Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVEXPORT`, or put the utilities on `PATH`. On Windows, if a requested utility cannot be resolved, the adapter attempts to download and cache the latest official Tracy release, including when a configured path is invalid. The download can fail if the release archive or requested utility is unavailable. Set `DCC_MCP_TRACY_AUTO_DOWNLOAD=0` to require a local installation; use `DCC_MCP_RUNTIME_CACHE` to choose the cache root. Linux/macOS currently require local Tracy binaries because the official release does not ship those desktop bundles.
+Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVEXPORT`, or put the utilities on `PATH`. On Windows, if a requested utility cannot be resolved, including when a configured path is invalid, the adapter reuses a recent cached release or attempts to download and cache the latest official Tracy release. The download can fail if the release archive or requested utility is unavailable. Set `DCC_MCP_TRACY_AUTO_DOWNLOAD=0` to require a local installation; use `DCC_MCP_RUNTIME_CACHE` to choose the cache root. Linux/macOS currently require local Tracy binaries because the official release does not ship those desktop bundles.
 
 ## Workflow
 
