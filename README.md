@@ -30,7 +30,7 @@ Re-run the generator after changing the catalog.
 pip install dcc-mcp-tracy
 ```
 
-Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVEXPORT`, or put the utilities on `PATH`. On Windows, if neither is available, the adapter downloads and caches the official latest Tracy release automatically. Set `DCC_MCP_TRACY_AUTO_DOWNLOAD=0` to require a local installation; use `DCC_MCP_RUNTIME_CACHE` to choose the cache root. Linux/macOS currently require explicit Tracy binaries because the official release does not ship those desktop bundles.
+Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVEXPORT`, or put the utilities on `PATH`. On Windows, if a requested utility cannot be resolved, the adapter attempts to download and cache the latest official Tracy release, including when a configured path is invalid. The download can fail if the release archive or requested utility is unavailable. Set `DCC_MCP_TRACY_AUTO_DOWNLOAD=0` to require a local installation; use `DCC_MCP_RUNTIME_CACHE` to choose the cache root. Linux/macOS currently require local Tracy binaries because the official release does not ship those desktop bundles.
 
 ## Workflow
 
@@ -39,6 +39,8 @@ Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVE
 3. Call `tracy_analysis__export_csv`, then `tracy_analysis__summarize_csv` to identify high-variance zones.
 
 The adapter invokes subprocesses with `shell=False`, validates trace/output extensions, and never accepts a shell command.
+`export_csv` replaces an existing CSV at the output path; choose a new path to
+preserve prior results.
 
 ## Development
 
