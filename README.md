@@ -24,13 +24,29 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
-## Install
+## Install and enable
+
+Use the official DCC-MCP CLI (`dccmcp`, with `dcc-mcp-cli` as its compatibility alias) to install this adapter. This is the standard path for agent and shell workflows.
 
 ```bash
-pip install dcc-mcp-tracy
+# Linux and macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 | iex"
 ```
 
+```bash
+dccmcp update check
+dccmcp update
+dccmcp install --dcc-type tracy --execute
+```
+
+The adapter needs `dcc-mcp-core` 0.22.2 or newer. The CLI loads the Tracy skills through the adapter entry point; use `dccmcp search --query "<task>" --dcc-type tracy` to locate a tool and `dccmcp load-skill tracy-capture --dcc-type tracy` if a skill is not active. MCP clients can use the adapter's MCP endpoint directly.
+
 Install Tracy separately and set `DCC_MCP_TRACY_CAPTURE` and `DCC_MCP_TRACY_CSVEXPORT`, or put the utilities on `PATH`. On Windows, if a requested utility cannot be resolved, including when a configured path is invalid, the adapter reuses a recent cached release or attempts to download and cache the latest official Tracy release. The download can fail if the release archive or requested utility is unavailable. Set `DCC_MCP_TRACY_AUTO_DOWNLOAD=0` to require a local installation; use `DCC_MCP_RUNTIME_CACHE` to choose the cache root. Linux/macOS currently require local Tracy binaries because the official release does not ship those desktop bundles.
+
+The `pip install dcc-mcp-tracy` path remains available for Python environments and development only. It does not install or configure the CLI.
 
 ## Workflow
 
