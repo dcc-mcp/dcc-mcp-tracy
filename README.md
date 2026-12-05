@@ -39,8 +39,7 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc
 ```bash
 dccmcp update check
 dccmcp update
-dccmcp marketplace add dcc-mcp/dcc-mcp-tracy
-dccmcp marketplace install dcc-mcp-tracy
+dccmcp install --dcc-type tracy --execute
 ```
 
 The adapter needs `dcc-mcp-core` 0.22.2 or newer. The CLI loads the Tracy skills through the adapter entry point; use `dccmcp search --query "<task>" --dcc-type tracy` to locate a tool and `dccmcp load-skill tracy-capture --dcc-type tracy` if a skill is not active. MCP clients can use the adapter's MCP endpoint directly.
