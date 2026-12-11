@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.8](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.2.7...v0.2.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#27](https://github.com/dcc-mcp/dcc-mcp-tracy/issues/27)) ([740f830](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/740f830aa9cc367402958d5987e0bf9924a79d80))
+
+
+### Documentation
+
+* clarify cached Tracy runtime reuse ([e2a13fd](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/e2a13fd6be181ab50eeb6e4bc56dc59a8d63de9d))
+* clarify Tracy download and export behavior ([d2e5c1b](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/d2e5c1b72c375f8a664085a64b89a94430bb06c0))
+* make DCCMCP CLI the standard install path ([#26](https://github.com/dcc-mcp/dcc-mcp-tracy/issues/26)) ([2035de8](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/2035de8123a9cdda5178917a4c26ce3b4946b4c2))
+* refresh the generated DCC-MCP host matrix pointer ([6798401](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/67984017dee5ec6da9f5d4cac56a1adc703e0655))
+* refresh the generated DCC-MCP host matrix pointer ([bb3247e](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/bb3247ef4a93ad9a4319aba59e7dbc487b47b72a))
+* refresh the generated DCC-MCP host matrix pointer ([#23](https://github.com/dcc-mcp/dcc-mcp-tracy/issues/23)) ([b78c6bb](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/b78c6bb9aaa617763ed40218d16fd0cd5034d3f4))
+
 ## [0.2.7](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.2.6...v0.2.7) (2026-10-17)
 
 
