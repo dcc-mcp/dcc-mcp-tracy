@@ -1,4 +1,11 @@
-# dcc-mcp-tracy
+# DCC Buddy for Tracy
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-tracy-icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="docs/assets/dcc-buddy-tracy-icon.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-tracy-dark.svg">
+  <img src="docs/assets/dcc-buddy-tracy.svg" alt="DCC Buddy for Tracy" width="600">
+</picture>
 
 Tracy frame-profiler capture and offline zone analysis for DCC-MCP.
 
@@ -26,7 +33,15 @@ Re-run the generator after changing the catalog.
 
 ## Install and enable
 
-Use the official DCC-MCP CLI (`dccmcp`, with `dcc-mcp-cli` as its compatibility alias) to install this adapter. This is the standard path for agent and shell workflows.
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-tracy-icon-dark.svg">
+    <img src="docs/assets/dcc-buddy-tracy-icon.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  The service uses <code>tracy-capture</code> and <code>tracy-csvexport</code>. Live capture requires an instrumented target.
+</p>
+
+Use the official DCC Buddy CLI (`dccmcp`, with `dcc-mcp-cli` as its compatibility alias) to install this adapter. This is the standard path for agent and shell workflows.
 
 ```bash
 # Linux and macOS

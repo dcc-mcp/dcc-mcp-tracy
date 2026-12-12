@@ -60,7 +60,9 @@ def stop_server() -> None:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
-    parser = argparse.ArgumentParser(description="Run the standalone Tracy MCP server.")
+    parser = argparse.ArgumentParser(
+        description="DCC Buddy for Tracy — frame profiling and CSV analysis."
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.parse_args(argv)
     stopped = threading.Event()
