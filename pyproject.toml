@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-tracy"
 version = "0.2.8"
-description = "Tracy frame profiler capture and analysis automation for DCC-MCP"
+description = "DCC Buddy for Tracy — Frame profiler capture and offline zone analysis"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -31,8 +31,11 @@ tracy = "dcc_mcp_tracy:TracyMcpServer"
 packages = ["src/dcc_mcp_tracy"]
 artifacts = ["src/dcc_mcp_tracy/skills/**"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"docs/assets" = "dcc_mcp_tracy/artwork"
+
 [tool.hatch.build.targets.sdist]
-include = ["src/dcc_mcp_tracy", "tests", "README.md", "LICENSE", "CHANGELOG.md", "tools"]
+include = ["src/dcc_mcp_tracy", "tests", "README.md", "LICENSE", "CHANGELOG.md", "tools", "docs/assets"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

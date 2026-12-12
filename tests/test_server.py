@@ -23,7 +23,10 @@ def test_help_exits_without_starting_server(monkeypatch, capsys) -> None:
         server.main(["--help"])
 
     assert exc.value.code == 0
-    assert "Tracy MCP server" in capsys.readouterr().out
+    help_text = " ".join(capsys.readouterr().out.split())
+    assert "DCC Buddy for Tracy" in help_text
+    assert "frame profiling and CSV analysis" in help_text
+    assert "--version" in help_text
     assert started == []
 
 

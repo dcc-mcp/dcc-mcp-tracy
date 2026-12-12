@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "parent": "0.2.0-rc.1",
+  "host": "tracy",
+  "product": "DCC Buddy for Tracy",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "status": "candidate",
+  "signoff": "pending",
+  "usage": {
+    "readmes": [
+      "README.md"
+    ],
+    "installation": "README.md",
+    "wheel": "dcc_mcp_tracy/artwork",
+    "colors": "unchanged",
+    "minimumWidth": {
+      "lockup": 480,
+      "icon": 16
+    }
+  },
+  "files": [
+    {
+      "source": "studio/adapters/tracy/lockup-light.svg",
+      "path": "docs/assets/dcc-buddy-tracy.svg",
+      "sha256": "88ba3b8542934f633eccb65e836a39cd48150cf10fcf8eec2dcba83002cae519"
+    },
+    {
+      "source": "studio/adapters/tracy/lockup-dark.svg",
+      "path": "docs/assets/dcc-buddy-tracy-dark.svg",
+      "sha256": "0837bc461e23f2a2ac0a89608887d3acb23621e25fd0be9b38a79b6599a32b05"
+    },
+    {
+      "source": "studio/adapters/tracy/icon-light.svg",
+      "path": "docs/assets/dcc-buddy-tracy-icon.svg",
+      "sha256": "0c5401b4c027f9e67994b1f808b9312a69a4568bd56e665386443e24ed3532ae"
+    },
+    {
+      "source": "studio/adapters/tracy/icon-dark.svg",
+      "path": "docs/assets/dcc-buddy-tracy-icon-dark.svg",
+      "sha256": "400f38ca71c8396adf6107808dc70a0adc8c5ab2adfd1adeda3de5c513b3a042"
+    }
+  ]
+}
