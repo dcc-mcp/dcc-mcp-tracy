@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.2.8...v0.3.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for Tracy ([b0abbd8](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/b0abbd84b896f7a982d423371de2e8e169799789))
+* refresh DCC Buddy branding for Tracy ([3b626cd](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/3b626cd4862c913858fa480e233d3300821aeda2))
+
+
+### Documentation
+
+* regenerate the DCC Buddy host matrix pointer ([3f9bb6a](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/3f9bb6a8f656d6cea46dd10af9a19043b1d28aaf))
+* regenerate the DCC Buddy host matrix pointer ([f05de34](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/f05de34b331e5c5be47279c126a91c3183600661))
+
 ## [0.2.8](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.2.7...v0.2.8) (2026-12-06)
 
 
