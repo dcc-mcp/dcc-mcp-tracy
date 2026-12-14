@@ -65,6 +65,7 @@ jobs:
           DCC_MCP_TRACY_CAPTURE: ${{ runner.temp }}/tracy/tracy-capture
           DCC_MCP_TRACY_CSVEXPORT: ${{ runner.temp }}/tracy/tracy-csvexport
           DCC_MCP_TRACY_AUTO_DOWNLOAD: "0"
+          DCC_MCP_TRACY_OUTPUT_DIR: ${{ github.workspace }}/live-capture-evidence
         run: python -m pytest -q tests/test_live_capture.py
 
       - name: Upload capture artifacts
@@ -72,7 +73,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tracy-live-capture
-          path: |
-            *.tracy
-            zones.csv
-          if-no-files-found: ignore
+          path: live-capture-evidence/
+          if-no-files-found: error
