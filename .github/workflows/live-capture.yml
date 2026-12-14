@@ -1,0 +1,77 @@
+name: Live capture
+
+# Live host evidence for the Tracy adapter. Unlike the source-level CI job,
+# this compiles a small reproducible instrumented target, downloads the
+# official Tracy capture/CSV utilities for the pinned release, and exercises
+# the adapter's capture -> export -> summarize path against that live target.
+# No licence, GUI, or user session is involved, so the evidence is repeatable.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tracy-live-capture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-capture:
+    name: Instrumented target capture (ubuntu-24.04)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TRACY_VERSION: "0.15.0"
+      # Digest of the pinned official release asset, from the GitHub release API.
+      TRACY_ARCHIVE_SHA256: "62e6208655d857659cc79e1bea24a190241b10fa88a7f7f88ae2d434725bce39"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install adapter
+        run: python -m pip install -e '.[dev]'
+
+      - name: Download pinned official Tracy utilities
+        run: |
+          set -euo pipefail
+          curl -fsSL -o tracy-linux.zip \
+            "https://github.com/wolfpld/tracy/releases/download/v${TRACY_VERSION}/linux-${TRACY_VERSION}.zip"
+          echo "${TRACY_ARCHIVE_SHA256}  tracy-linux.zip" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/tracy"
+          unzip -q tracy-linux.zip -d "$RUNNER_TEMP/tracy"
+          chmod +x "$RUNNER_TEMP/tracy/tracy-capture" "$RUNNER_TEMP/tracy/tracy-csvexport"
+
+      - name: Fetch Tracy client sources and compile instrumented target
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "v${TRACY_VERSION}" https://github.com/wolfpld/tracy.git "$RUNNER_TEMP/tracy-src"
+          g++ -O2 -std=c++17 -DTRACY_ENABLE \
+            -I"$RUNNER_TEMP/tracy-src/public" \
+            tools/instrumented_target.cpp \
+            "$RUNNER_TEMP/tracy-src/public/TracyClient.cpp" \
+            -lpthread -ldl -o "$RUNNER_TEMP/instrumented-target"
+          test -x "$RUNNER_TEMP/instrumented-target"
+
+      - name: Run live capture acceptance
+        env:
+          DCC_MCP_TRACY_LIVE_TEST: "1"
+          DCC_MCP_TRACY_TEST_TARGET: ${{ runner.temp }}/instrumented-target
+          DCC_MCP_TRACY_CAPTURE: ${{ runner.temp }}/tracy/tracy-capture
+          DCC_MCP_TRACY_CSVEXPORT: ${{ runner.temp }}/tracy/tracy-csvexport
+          DCC_MCP_TRACY_AUTO_DOWNLOAD: "0"
+          DCC_MCP_TRACY_OUTPUT_DIR: ${{ github.workspace }}/live-capture-evidence
+        run: python -m pytest -q tests/test_live_capture.py
+
+      - name: Upload capture artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracy-live-capture
+          path: live-capture-evidence/
+          if-no-files-found: error
