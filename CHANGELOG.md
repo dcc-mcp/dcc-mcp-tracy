@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.3.0...v0.3.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **ci:** make live capture evidence upload reliable ([61ba40b](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/61ba40b6b84de5681de85f9fec24b97ea8ec5040))
+
 ## [0.3.0](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.2.8...v0.3.0) (2026-12-12)
 
 
