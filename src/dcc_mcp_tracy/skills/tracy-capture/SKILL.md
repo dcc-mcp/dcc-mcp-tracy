@@ -10,7 +10,7 @@ metadata:
   dcc-mcp:
     dcc: tracy
     layer: domain
-    version: "0.3.0"  # x-release-please-version
+    version: "0.3.1"  # x-release-please-version
     search-hint: "Tracy profiler capture trace game performance"
     tags: "tracy,profiling,performance,game-development"
     tools: tools.yaml
