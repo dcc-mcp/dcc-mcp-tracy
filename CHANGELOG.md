@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.2](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.3.1...v0.3.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** update vx-just-toolchain reusable workflow to vx-org/vx ([#34](https://github.com/dcc-mcp/dcc-mcp-tracy/issues/34)) ([7ef153d](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/7ef153d5e36c83150944091492ee0cb469a3feac))
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([09f3eec](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/09f3eec7ab68148e124685948fcafb2e7b2d4857))
+* refresh the generated DCC Buddy host matrix pointer ([9685477](https://github.com/dcc-mcp/dcc-mcp-tracy/commit/96854771d16705f3b7d34974e8d0bf97c7146850))
+
 ## [0.3.1](https://github.com/dcc-mcp/dcc-mcp-tracy/compare/v0.3.0...v0.3.1) (2026-12-14)
 
 
